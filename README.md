@@ -1,72 +1,72 @@
-# Digital Communication Simulator
+# Simulador de Comunicação Digital
 
-A Python-based digital communication simulator developed for a Computer Networks course.
+Um simulador de comunicação digital desenvolvido em Python como trabalho prático para a disciplina de Redes de Computadores.
 
-The project implements a complete digital transmission pipeline, from converting a text message into binary data to recovering the original message after transmission through a noisy channel.
+O projeto implementa um sistema completo de transmissão digital, desde a conversão de uma mensagem de texto em dados binários até a recuperação da mensagem original após sua transmissão por um canal com ruído.
 
-It compares three digital modulation techniques under Additive White Gaussian Noise (AWGN), evaluating their Bit Error Rate (BER) and spectral efficiency.
+São comparadas três técnicas de modulação digital sob a influência de Ruído Gaussiano Branco Aditivo (AWGN), avaliando a Taxa de Erro de Bits (BER) e a eficiência espectral.
 
-## Project Objectives
+## Objetivos do Projeto
 
-The main objective is to investigate how different digital modulation techniques behave under Gaussian noise and understand the trade-offs between transmission reliability and bandwidth efficiency.
+O principal objetivo é investigar o comportamento de diferentes técnicas de modulação digital na presença de ruído gaussiano e compreender os compromissos entre a confiabilidade da transmissão e a eficiência no uso da largura de banda.
 
-The following techniques are compared:
+As seguintes técnicas são comparadas:
 
-- **BASK (Binary Amplitude Shift Keying):** information is represented through changes in signal amplitude.
-- **BFSK (Binary Frequency Shift Keying):** information is represented through changes in signal frequency.
-- **BPSK (Binary Phase Shift Keying):** information is represented through changes in carrier phase.
+- **BASK (Binary Amplitude Shift Keying):** a informação é representada por variações na amplitude do sinal.
+- **BFSK (Binary Frequency Shift Keying):** a informação é representada por variações na frequência do sinal.
+- **BPSK (Binary Phase Shift Keying):** a informação é representada por variações na fase da portadora.
 
-All three techniques use the same Manchester line encoding and are evaluated under the same simulation conditions.
+As três técnicas utilizam a mesma codificação de linha Manchester e são avaliadas sob as mesmas condições de simulação.
 
-## Transmission Pipeline
+## Etapas da Transmissão
 
-The simulator implements the following stages:
+O simulador implementa as seguintes etapas:
 
-1. **Source encoding:** converts an ASCII text message into binary bits.
-2. **Line encoding:** applies Manchester encoding to represent each information bit using two chips.
-3. **Modulation:** generates the corresponding BASK, BFSK, or BPSK waveform.
-4. **Channel:** adds Additive White Gaussian Noise (AWGN) to simulate transmission interference.
-5. **Demodulation:** processes the received waveform to estimate the transmitted chips.
-6. **Decoding:** applies Manchester decoding to recover the original binary message.
-7. **Evaluation:** calculates bit errors and BER, and compares the modulation techniques.
+1. **Codificação da fonte:** converte uma mensagem de texto ASCII em bits.
+2. **Codificação de linha:** aplica a codificação Manchester para representar cada bit de informação utilizando dois chips.
+3. **Modulação:** gera a forma de onda correspondente à técnica BASK, BFSK ou BPSK.
+4. **Canal:** adiciona Ruído Gaussiano Branco Aditivo (AWGN) para simular interferências durante a transmissão.
+5. **Demodulação:** processa a forma de onda recebida para estimar os chips transmitidos.
+6. **Decodificação:** aplica a decodificação Manchester para recuperar a mensagem binária original.
+7. **Avaliação:** calcula a quantidade de erros de bits e a BER, permitindo comparar as técnicas de modulação.
 
-## Implemented Experiments
+## Experimentos Implementados
 
-The program offers two independent experiments.
+O programa oferece dois experimentos independentes.
 
-### Test 1 — Message Transmission
+### Teste 1 — Transmissão de Mensagem
 
-Allows the user to enter an ASCII message and select the channel SNR.
+Permite que o usuário informe uma mensagem ASCII e selecione o SNR do canal.
 
-The message is transmitted using all three modulation techniques. The receiver attempts to reconstruct the original message.
+A mensagem é transmitida utilizando as três técnicas de modulação. O receptor tenta reconstruir a mensagem original.
 
-The experiment displays:
-- Original binary message.
-- Manchester-encoded signal.
-- Received message for each modulation technique.
-- Number and positions of incorrectly recovered bits.
-- BER for each technique.
-- Comparison between clean transmitted and noisy received waveforms.
+O experimento apresenta:
+- Mensagem binária original.
+- Sinal codificado em Manchester.
+- Mensagem recebida por cada técnica de modulação.
+- Quantidade e posições dos bits recuperados incorretamente.
+- BER de cada técnica.
+- Comparação entre as formas de onda transmitidas sem ruído e recebidas com ruído.
 
-### Test 2 — Modulation Performance Comparison
+### Teste 2 — Comparação de Desempenho das Modulações
 
-Evaluates the three modulation techniques using randomly generated information bits over a range of SNR values.
+Avalia as três técnicas de modulação utilizando bits de informação gerados aleatoriamente, para diferentes valores de SNR.
 
-The experiment generates:
-- Simulated BER measurements.
-- Theoretical BER curves for comparison.
-- A BER comparison between BASK, BFSK, and BPSK.
-- A spectral efficiency comparison.
+O experimento gera:
+- Medições experimentais de BER.
+- Curvas teóricas de BER para comparação.
+- Comparação da BER entre BASK, BFSK e BPSK.
+- Comparação da eficiência espectral.
 
-The simulation uses 100,000 information bits per modulation technique and evaluates SNR values from -20 dB to -6 dB.
+A simulação utiliza 100.000 bits de informação por técnica de modulação e avalia valores de SNR entre -20 dB e -6 dB.
 
-## Technologies
+## Tecnologias Utilizadas
 
 - Python
 - NumPy
 - Matplotlib
 
-## Project Structure
+## Estrutura do Projeto
 
 ```text
 digital-communication-simulator/
@@ -89,52 +89,52 @@ digital-communication-simulator/
 └── .gitignore
 ```
 
-Each module is responsible for a specific stage of the communication system, keeping the implementation organized and easier to understand.
+Cada módulo é responsável por uma etapa específica do sistema de comunicação, mantendo a implementação organizada e facilitando sua compreensão.
 
-## Requirements
+## Requisitos
 
 - Python 3
 - NumPy
 - Matplotlib
 
-## How to Run
+## Como Executar
 
-Clone the repository:
+Clone o repositório:
 
 ```bash
-git clone https://github.com/einvernici/digital-communication-simulator
+git clone URL_DO_SEU_REPOSITORIO
 cd digital-communication-simulator
 ```
 
-Install dependencies:
+Instale as dependências:
 
 ```bash
 python -m pip install numpy matplotlib
 ```
 
-Run the simulator:
+Execute o simulador:
 
 ```bash
 python main.py
 ```
 
-The main menu provides two options:
+O menu principal oferece duas opções:
 
-1. Message transmission.
-2. Modulation performance comparison.
+1. Transmissão de mensagem.
+2. Comparação de desempenho das modulações.
 
-Generated charts are automatically saved in the corresponding folders inside `results/`.
+Os gráficos gerados são salvos automaticamente nas respectivas pastas dentro de `results/`.
 
-## Results and Analysis
+## Resultados e Análise
 
-The experiments allow the comparison of the three modulation techniques in terms of their resistance to noise and spectral efficiency.
+Os experimentos permitem comparar as três técnicas de modulação em relação à resistência ao ruído e à eficiência espectral.
 
-The simulation results show that BPSK achieves a lower BER than BASK and BFSK under the modeled equal-energy conditions. BASK and BFSK exhibit similar BER performance in this implementation.
+Os resultados da simulação mostram que a BPSK apresenta uma BER menor que BASK e BFSK nas condições de energia equivalente modeladas. BASK e BFSK apresentam desempenhos semelhantes em termos de BER nesta implementação.
 
-BASK and BPSK also have higher estimated spectral efficiency than BFSK under the bandwidth estimates used in the project.
+BASK e BPSK também apresentam maior eficiência espectral que BFSK, considerando as estimativas de largura de banda utilizadas no projeto.
 
-These results illustrate the trade-off between reliability and bandwidth efficiency in digital communication systems.
+Esses resultados ilustram o compromisso entre confiabilidade e eficiência no uso da largura de banda em sistemas de comunicação digital.
 
-## Academic Context
+## Contexto Acadêmico
 
-Developed as an individual practical project for a Computer Networks course, covering digital channel encoding, modulation, noisy transmission channels, demodulation, BER analysis, and spectral efficiency.
+Desenvolvido como trabalho prático individual para a disciplina de Redes de Computadores, abordando codificação de linha, modulação digital, canais de transmissão com ruído, demodulação, análise de BER e eficiência espectral.
