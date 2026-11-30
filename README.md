@@ -127,13 +127,112 @@ Os gráficos gerados são salvos automaticamente nas respectivas pastas dentro d
 
 ## Resultados e Análise
 
-Os experimentos permitem comparar as três técnicas de modulação em relação à resistência ao ruído e à eficiência espectral.
+## Resultados e Análise
 
-Os resultados da simulação mostram que a BPSK apresenta uma BER menor que BASK e BFSK nas condições de energia equivalente modeladas. BASK e BFSK apresentam desempenhos semelhantes em termos de BER nesta implementação.
+O simulador realiza dois testes complementares para avaliar o processo de transmissão digital e comparar o desempenho das técnicas de modulação BASK, BFSK e BPSK.
 
-BASK e BPSK também apresentam maior eficiência espectral que BFSK, considerando as estimativas de largura de banda utilizadas no projeto.
+### Teste 1 — Transmissão de uma mensagem
 
-Esses resultados ilustram o compromisso entre confiabilidade e eficiência no uso da largura de banda em sistemas de comunicação digital.
+O primeiro teste demonstra o funcionamento completo do sistema de comunicação. Uma mensagem em texto é convertida em bits utilizando a codificação ASCII, passa pela codificação de linha Manchester e é modulada utilizando cada uma das três técnicas implementadas.
+
+Em seguida, o sinal é transmitido por um canal com ruído Gaussiano branco aditivo (AWGN). No receptor, os sinais são demodulados e decodificados para recuperar a mensagem original.
+
+O teste permite observar:
+
+- A conversão da mensagem original em uma sequência de bits.
+- A aplicação da codificação Manchester.
+- As diferenças entre as formas de onda geradas por BASK, BFSK e BPSK.
+- O efeito do ruído sobre os sinais transmitidos.
+- A recuperação da mensagem e a identificação de possíveis erros de bits.
+
+Os gráficos gerados mostram os sinais transmitidos e recebidos, permitindo visualizar como o ruído altera as formas de onda.
+
+Esse teste tem como objetivo demonstrar o funcionamento de ponta a ponta do sistema, e não estabelecer uma comparação estatística definitiva entre as técnicas de modulação.
+
+### Teste 2 — Comparação de desempenho das modulações
+
+O segundo teste avalia quantitativamente o desempenho das três técnicas de modulação em diferentes níveis de ruído.
+
+Para garantir uma comparação controlada, as três técnicas utilizam:
+
+- A mesma taxa de bits.
+- A mesma codificação de linha Manchester.
+- O mesmo modelo de canal AWGN.
+- A mesma energia média por bit de informação.
+- Os mesmos valores de SNR.
+
+Foram transmitidos 100.000 bits aleatórios para cada valor de SNR, variando de -20 dB a -6 dB, em intervalos de 2 dB.
+
+A principal métrica utilizada foi a taxa de erro de bits (BER), calculada pela proporção entre o número de bits recebidos incorretamente e o número total de bits transmitidos.
+
+#### Resultados de BER
+
+| SNR (dB) |     BASK |     BFSK |     BPSK |
+| -------: | -------: | -------: | -------: |
+|      -20 | 0.242810 | 0.238060 | 0.161040 |
+|      -18 | 0.188950 | 0.185750 | 0.104950 |
+|      -16 | 0.129810 | 0.130310 | 0.056720 |
+|      -14 | 0.079320 | 0.078360 | 0.023190 |
+|      -12 | 0.038390 | 0.037580 | 0.006150 |
+|      -10 | 0.012600 | 0.012350 | 0.000690 |
+|       -8 | 0.002400 | 0.002450 | 0.000030 |
+|       -6 | 0.000190 | 0.000110 | 0.000000 |
+
+Os resultados mostram que:
+
+- **BPSK apresentou a menor BER em todos os níveis de SNR avaliados.** Isso indica maior robustez contra o ruído Gaussiano nas condições utilizadas no experimento.
+- **BASK e BFSK apresentaram desempenhos bastante semelhantes.** As diferenças entre suas taxas de erro foram pequenas ao longo da faixa analisada.
+- **O aumento do SNR reduziu a BER das três técnicas.** Com menos ruído em relação à potência do sinal, a recuperação dos bits tornou-se mais confiável.
+- **Em níveis mais altos de SNR, as diferenças práticas entre as técnicas diminuíram.** Isso ocorre porque todas passaram a apresentar taxas de erro muito baixas.
+
+O valor de BER igual a zero observado para BPSK em -6 dB significa que nenhum erro foi encontrado nos 100.000 bits transmitidos naquele experimento. Isso não significa que a probabilidade real de erro seja exatamente zero.
+
+#### Validação dos resultados teóricos
+
+Além da simulação, foram calculadas curvas teóricas de BER para as três técnicas. A comparação entre os resultados experimentais e teóricos permite verificar se o comportamento observado está de acordo com o esperado matematicamente.
+
+As curvas apresentam tendências consistentes: a BER diminui com o aumento do SNR, e BPSK apresenta vantagem sobre BASK e BFSK nas condições avaliadas.
+
+#### Eficiência espectral
+
+Também foi analisada a eficiência espectral, expressa em bits por segundo por Hertz (bits/s/Hz). Essa métrica relaciona a taxa de transmissão de informação à largura de banda estimada do sinal.
+
+| Modulação | Largura de banda estimada | Eficiência espectral |
+| --------- | ------------------------: | -------------------: |
+| BASK      |                     4 kHz |       0,25 bits/s/Hz |
+| BFSK      |                     6 kHz |       0,17 bits/s/Hz |
+| BPSK      |                     4 kHz |       0,25 bits/s/Hz |
+
+BASK e BPSK apresentaram a mesma eficiência espectral estimada, enquanto BFSK exigiu uma largura de banda maior devido à utilização de duas frequências distintas.
+
+Esses valores são estimativas baseadas na largura do lóbulo principal do espectro dos pulsos utilizados, e não representam uma medição rigorosa de toda a largura de banda ocupada pelo sinal.
+
+### Premissas e limitações do experimento
+
+Os resultados devem ser interpretados considerando as simplificações adotadas no simulador.
+
+**Modelo de canal:** o sistema utiliza exclusivamente um canal AWGN. Esse modelo representa ruído aleatório aditivo, mas não contempla outros fenômenos comuns em canais reais, como interferência de outros transmissores, propagação por múltiplos caminhos, desvanecimento (fading) e atenuação variável.
+
+**Sincronização ideal:** o receptor conhece as frequências das portadoras e utiliza referências temporais alinhadas com o transmissor. Não são simulados erros de sincronização, desvios de frequência ou diferenças de fase entre transmissor e receptor.
+
+**Componentes ideais:** não são considerados limitações de hardware, distorções de amplificadores, oscilações de frequência ou outras imperfeições físicas dos equipamentos.
+
+**Codificação de linha:** todas as técnicas utilizam Manchester, mantendo a codificação constante para isolar a comparação entre as modulações. Manchester facilita a recuperação do relógio, mas aumenta a taxa de símbolos em relação à quantidade de bits de informação. Ela não deve ser confundida com um código de correção de erros.
+
+**Definição de SNR:** o SNR é calculado a partir da potência média do sinal transmitido e da potência média do ruído adicionado. Portanto, os valores apresentados correspondem à definição utilizada nesta simulação e não devem ser comparados diretamente com métricas como SINR, Eb/N0 ou OSNR sem considerar suas respectivas definições e larguras de banda de referência.
+
+**Quantidade de bits:** a BER experimental é estimada a partir de 100.000 bits por valor de SNR. Consequentemente, valores muito baixos de BER podem apresentar variações estatísticas, e uma medição sem erros não comprova que a probabilidade real de erro seja nula.
+
+### Conclusão
+
+Nas condições avaliadas, BPSK apresentou o melhor desempenho em relação à taxa de erro de bits, enquanto BASK e BFSK tiveram resultados semelhantes. Em contrapartida, BASK e BPSK apresentaram maior eficiência espectral estimada do que BFSK.
+
+Os experimentos demonstram que não existe apenas uma métrica relevante para avaliar uma técnica de modulação. A escolha envolve um compromisso entre confiabilidade da transmissão, largura de banda, requisitos de potência e complexidade de implementação.
+
+Embora BPSK tenha apresentado a menor BER neste simulador, não é possível concluir que seja universalmente a melhor técnica. O experimento considera um canal AWGN e condições ideais de transmissão e recepção. Em sistemas reais, fatores como interferência, desvanecimento, sincronização e limitações de hardware podem alterar o desempenho relativo das modulações.
+
+Assim, a principal conclusão é que **o desempenho de uma técnica de modulação depende das características do canal de comunicação e dos requisitos do sistema**, e não somente de sua taxa de erro em um cenário idealizado.
+
 
 ## Contexto Acadêmico
 
