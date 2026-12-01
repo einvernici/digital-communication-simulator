@@ -102,7 +102,7 @@ Cada módulo é responsável por uma etapa específica do sistema de comunicaç�
 Clone o repositório:
 
 ```bash
-git clone URL_DO_SEU_REPOSITORIO
+git clone (https://github.com/einvernici/digital-communication-simulator)
 cd digital-communication-simulator
 ```
 
